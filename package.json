@@ -1,6 +1,9 @@
 {
   "name": "data-ghost-web",
   "version": "1.0.0",
+  "engines": {
+    "node": "24.x"
+  },
   "description": "",
   "scripts": {
     "dev": "next dev",
