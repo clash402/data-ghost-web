@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FiBarChart2, FiSquare, FiVolume2 } from "react-icons/fi";
+import { BarChart3, Search, Square, Volume2 } from "lucide-react";
 
 import { ChartRenderer } from "@/components/results/chart-renderer";
 import { ConfidenceBanner } from "@/components/results/confidence-banner";
@@ -149,9 +149,9 @@ function CostDetails({ response }: { response: FinalAskResponse }) {
   const cost = response.answer.cost;
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Execution Cost</CardTitle>
+    <Card className="border-border">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base">Execution cost</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <div>
@@ -291,19 +291,40 @@ export function ResultsPanel({
 
   if (!response) {
     return (
-      <Card className={cn("border-primary/35 shadow-md shadow-primary/10", className)}>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-2xl">
-            <FiBarChart2 />
-            Results
+      <Card className={cn("border-border", className)}>
+        <CardHeader className="border-b border-border/80">
+          <CardTitle className="flex items-center gap-2 text-xl">
+            <BarChart3
+              aria-hidden="true"
+              className="h-5 w-5 text-primary"
+              strokeWidth={1.75}
+            />
+            Analysis
           </CardTitle>
           <CardDescription>
             Ask a question after uploading data to see grounded insights with charts and
             diagnostics.
           </CardDescription>
         </CardHeader>
-        <CardContent>
-          <ExecutionStatus isVisible={isRunning} />
+        <CardContent className="pt-6">
+          {isRunning ? (
+            <ExecutionStatus isVisible />
+          ) : (
+            <div className="grid min-h-44 place-items-center rounded-xl border border-dashed border-border bg-muted/30 px-6 text-center">
+              <div className="max-w-sm">
+                <Search
+                  aria-hidden="true"
+                  className="mx-auto h-7 w-7 text-muted-foreground"
+                  strokeWidth={1.5}
+                />
+                <p className="mt-3 text-sm font-semibold">No investigation yet</p>
+                <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                  Results will preserve the answer, supporting drivers, charts, confidence
+                  basis, generated SQL, and execution cost.
+                </p>
+              </div>
+            </div>
+          )}
         </CardContent>
       </Card>
     );
@@ -311,9 +332,7 @@ export function ResultsPanel({
 
   return (
     <div className="min-w-0 space-y-4">
-      <Card
-        className={cn("min-w-0 border-primary/35 shadow-md shadow-primary/10", className)}
-      >
+      <Card className={cn("min-w-0 border-border", className)}>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <CardTitle className="text-2xl">
@@ -328,9 +347,9 @@ export function ResultsPanel({
               disabled={isGeneratingAudio}
             >
               {isSpeaking ? (
-                <FiSquare className="mr-2" />
+                <Square aria-hidden="true" className="mr-2 h-4 w-4" />
               ) : (
-                <FiVolume2 className="mr-2" />
+                <Volume2 aria-hidden="true" className="mr-2 h-4 w-4" />
               )}
               {isSpeaking
                 ? "Stop"

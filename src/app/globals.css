@@ -4,31 +4,46 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 220 26% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 220 26% 14%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 26% 14%;
-    --primary: 176 78% 30%;
+    --ghost-ink: 206 55% 11%;
+    --ghost-slate: 206 19% 41%;
+    --ghost-steel: 223 10% 65%;
+    --ghost-blush: 4 73% 93%;
+    --ghost-sand: 24 50% 79%;
+    --ghost-canvas: 48 24% 96%;
+    --ghost-surface: 40 100% 99%;
+    --ghost-surface-muted: 210 7% 95%;
+    --ghost-border: 210 11% 86%;
+    --product-accent: 178 65% 25%;
+    --status-info: 211 54% 40%;
+    --status-success: 152 48% 30%;
+    --status-warning: 37 76% 33%;
+    --status-danger: 0 51% 46%;
+    --status-blocked: 259 22% 46%;
+    --background: var(--ghost-canvas);
+    --foreground: var(--ghost-ink);
+    --card: var(--ghost-surface);
+    --card-foreground: var(--ghost-ink);
+    --popover: var(--ghost-surface);
+    --popover-foreground: var(--ghost-ink);
+    --primary: var(--product-accent);
     --primary-foreground: 0 0% 100%;
-    --secondary: 205 32% 93%;
-    --secondary-foreground: 221 35% 18%;
-    --muted: 206 24% 94%;
-    --muted-foreground: 215 16% 40%;
-    --accent: 42 90% 94%;
-    --accent-foreground: 30 80% 24%;
-    --destructive: 0 76% 45%;
+    --secondary: var(--ghost-surface-muted);
+    --secondary-foreground: var(--ghost-ink);
+    --muted: var(--ghost-surface-muted);
+    --muted-foreground: var(--ghost-slate);
+    --accent: 178 30% 92%;
+    --accent-foreground: var(--ghost-ink);
+    --destructive: var(--status-danger);
     --destructive-foreground: 0 0% 100%;
-    --border: 212 23% 88%;
-    --input: 212 23% 88%;
-    --ring: 176 78% 30%;
+    --border: var(--ghost-border);
+    --input: var(--ghost-border);
+    --ring: var(--product-accent);
     --radius: 0.75rem;
-    --chart-1: 176 78% 36%;
-    --chart-2: 208 89% 45%;
-    --chart-3: 31 91% 49%;
-    --chart-4: 344 83% 52%;
-    --chart-5: 261 75% 55%;
+    --chart-1: 178 65% 25%;
+    --chart-2: 203 44% 37%;
+    --chart-3: 173 45% 34%;
+    --chart-4: 11 39% 47%;
+    --chart-5: 275 18% 50%;
   }
 }
 
@@ -39,5 +54,14 @@
 
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(
+      circle at 72% -20%,
+      hsl(var(--ghost-blush) / 0.72),
+      transparent 34rem
+    );
+  }
+
+  ::selection {
+    background: hsl(var(--product-accent) / 0.18);
   }
 }

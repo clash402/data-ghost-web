@@ -2,9 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { FiActivity } from "react-icons/fi";
+import { ArrowRight, DatabaseZap, ShieldCheck } from "lucide-react";
 
 import { QuestionPanel } from "@/components/question/question-panel";
+import { PlatformShell } from "@/components/platform/platform-shell";
 import { ResultsPanel } from "@/components/results/results-panel";
 import { DataSetupPanel } from "@/components/upload/data-setup-panel";
 import { ApiClientError } from "@/lib/api/client";
@@ -242,102 +243,115 @@ export function WorkspacePage() {
   }
 
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(13,148,136,0.13),_transparent_40%),linear-gradient(180deg,#f8fafc_0%,#ffffff_50%,#f8fafc_100%)] px-4 py-8 sm:px-6 lg:px-10">
-      <div className="mx-auto max-w-7xl space-y-6">
-        <header className="rounded-2xl border border-border/70 bg-white/90 p-6 shadow-sm backdrop-blur">
-          <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-            <FiActivity />
-            Data Ghost v1
-          </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900">
-            Analytics Copilot Workspace
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600">
-            Upload a dataset, add optional context docs, and ask a question in plain
-            English. Data Ghost explains what happened, shows supporting numbers, and
-            reports confidence.
-          </p>
-        </header>
+    <PlatformShell>
+      <main className="mx-auto w-full max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        <div className="space-y-8">
+          <header className="grid gap-6 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+            <div>
+              <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                <DatabaseZap aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+                Grounded analysis workspace
+              </p>
+              <h1 className="max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+                Ask the data. Inspect the evidence.
+              </h1>
+              <p className="mt-3 max-w-2xl text-[15px] leading-6 text-muted-foreground">
+                Investigate changes, compare drivers, and trace every conclusion back to
+                executed queries and source data.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 text-primary" />
+                Read-only queries
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ArrowRight aria-hidden="true" className="h-4 w-4 text-primary" />
+                Evidence before claims
+              </span>
+            </div>
+          </header>
 
-        <div className="grid gap-6 lg:grid-cols-[3fr_7fr]">
-          <div className="order-1 min-w-0 space-y-6">
-            <DataSetupPanel
-              isExpanded={isSetupExpanded}
-              onToggleExpanded={handleSetupToggle}
-              summary={datasetSummaryQuery.data ?? null}
-              isSummaryLoading={datasetSummaryQuery.isLoading}
-              summaryError={
-                datasetSummaryQuery.isError
-                  ? toErrorMessage(datasetSummaryQuery.error)
-                  : null
-              }
-              summaryErrorRequestId={
-                datasetSummaryQuery.isError
-                  ? toRequestId(datasetSummaryQuery.error)
-                  : null
-              }
-              onDatasetUpload={handleDatasetUpload}
-              isDatasetUploading={datasetUploadMutation.isPending}
-              datasetUploadError={
-                datasetUploadMutation.isError
-                  ? toErrorMessage(datasetUploadMutation.error)
-                  : null
-              }
-              datasetUploadErrorRequestId={
-                datasetUploadMutation.isError
-                  ? toRequestId(datasetUploadMutation.error)
-                  : null
-              }
-              docs={contextDocs}
-              onContextUpload={handleContextUpload}
-              isContextUploading={contextUploadMutation.isPending}
-              contextProgress={contextProgress}
-              contextUploadError={
-                contextUploadMutation.isError
-                  ? toErrorMessage(contextUploadMutation.error)
-                  : null
-              }
-              contextUploadErrorRequestId={
-                contextUploadMutation.isError
-                  ? toRequestId(contextUploadMutation.error)
-                  : null
-              }
-              contextDocCount={contextDocs.length}
-            />
-          </div>
+          <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)] xl:gap-8">
+            <div className="order-1 min-w-0 space-y-6">
+              <DataSetupPanel
+                isExpanded={isSetupExpanded}
+                onToggleExpanded={handleSetupToggle}
+                summary={datasetSummaryQuery.data ?? null}
+                isSummaryLoading={datasetSummaryQuery.isLoading}
+                summaryError={
+                  datasetSummaryQuery.isError
+                    ? toErrorMessage(datasetSummaryQuery.error)
+                    : null
+                }
+                summaryErrorRequestId={
+                  datasetSummaryQuery.isError
+                    ? toRequestId(datasetSummaryQuery.error)
+                    : null
+                }
+                onDatasetUpload={handleDatasetUpload}
+                isDatasetUploading={datasetUploadMutation.isPending}
+                datasetUploadError={
+                  datasetUploadMutation.isError
+                    ? toErrorMessage(datasetUploadMutation.error)
+                    : null
+                }
+                datasetUploadErrorRequestId={
+                  datasetUploadMutation.isError
+                    ? toRequestId(datasetUploadMutation.error)
+                    : null
+                }
+                docs={contextDocs}
+                onContextUpload={handleContextUpload}
+                isContextUploading={contextUploadMutation.isPending}
+                contextProgress={contextProgress}
+                contextUploadError={
+                  contextUploadMutation.isError
+                    ? toErrorMessage(contextUploadMutation.error)
+                    : null
+                }
+                contextUploadErrorRequestId={
+                  contextUploadMutation.isError
+                    ? toRequestId(contextUploadMutation.error)
+                    : null
+                }
+                contextDocCount={contextDocs.length}
+              />
+            </div>
 
-          <div className="order-2 min-w-0 space-y-6">
-            <QuestionPanel
-              question={question}
-              setQuestion={setQuestion}
-              onAsk={handleAsk}
-              onVoiceTranscribe={handleVoiceTranscribe}
-              onSubmitClarifications={handleClarificationSubmit}
-              clarificationQuestions={clarificationQuestions}
-              canAsk={Boolean(datasetSummaryQuery.data)}
-              isAsking={askMutation.isPending}
-              isTranscribing={voiceTranscribeMutation.isPending}
-              askError={askMutation.isError ? toErrorMessage(askMutation.error) : null}
-              askErrorRequestId={askMutation.isError ? askErrorRequestId : null}
-              transcribeError={
-                voiceTranscribeMutation.isError
-                  ? toErrorMessage(voiceTranscribeMutation.error)
-                  : null
-              }
-              transcribeErrorRequestId={
-                voiceTranscribeMutation.isError ? voiceTranscribeErrorRequestId : null
-              }
-              className="border-primary/50 bg-primary/5 shadow-lg shadow-primary/10"
-            />
-            <ResultsPanel
-              response={response}
-              isRunning={askMutation.isPending}
-              requestId={lastAskRequestId}
-              className="border-primary/40 bg-white shadow-md shadow-primary/10"
-            />
+            <div className="order-2 min-w-0 space-y-6">
+              <QuestionPanel
+                question={question}
+                setQuestion={setQuestion}
+                onAsk={handleAsk}
+                onVoiceTranscribe={handleVoiceTranscribe}
+                onSubmitClarifications={handleClarificationSubmit}
+                clarificationQuestions={clarificationQuestions}
+                canAsk={Boolean(datasetSummaryQuery.data)}
+                isAsking={askMutation.isPending}
+                isTranscribing={voiceTranscribeMutation.isPending}
+                askError={askMutation.isError ? toErrorMessage(askMutation.error) : null}
+                askErrorRequestId={askMutation.isError ? askErrorRequestId : null}
+                transcribeError={
+                  voiceTranscribeMutation.isError
+                    ? toErrorMessage(voiceTranscribeMutation.error)
+                    : null
+                }
+                transcribeErrorRequestId={
+                  voiceTranscribeMutation.isError ? voiceTranscribeErrorRequestId : null
+                }
+                className="border-border bg-card shadow-none"
+              />
+              <ResultsPanel
+                response={response}
+                isRunning={askMutation.isPending}
+                requestId={lastAskRequestId}
+                className="border-border bg-card shadow-none"
+              />
+            </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </PlatformShell>
   );
 }

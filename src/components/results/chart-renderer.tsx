@@ -46,7 +46,7 @@ function renderLineChart(chart: AdaptedChart, width: number, height: number) {
       height={height}
       margin={{ top: 8, right: 8, left: -16, bottom: 8 }}
     >
-      <CartesianGrid strokeDasharray="3 3" />
+      <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} />
       <XAxis dataKey={chart.xKey} tick={{ fontSize: 12 }} />
       <YAxis tick={{ fontSize: 12 }} />
       <Tooltip />
@@ -57,7 +57,7 @@ function renderLineChart(chart: AdaptedChart, width: number, height: number) {
           type="monotone"
           dataKey={key}
           stroke={SERIES_COLORS[index % SERIES_COLORS.length]}
-          strokeWidth={2}
+          strokeWidth={2.5}
           dot={false}
         />
       ))}
@@ -73,7 +73,7 @@ function renderBarChart(chart: AdaptedChart, width: number, height: number) {
       height={height}
       margin={{ top: 8, right: 8, left: -16, bottom: 8 }}
     >
-      <CartesianGrid strokeDasharray="3 3" />
+      <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="3 3" vertical={false} />
       <XAxis dataKey={chart.xKey} tick={{ fontSize: 12 }} />
       <YAxis tick={{ fontSize: 12 }} />
       <Tooltip />
@@ -83,7 +83,7 @@ function renderBarChart(chart: AdaptedChart, width: number, height: number) {
           key={key}
           dataKey={key}
           fill={SERIES_COLORS[index % SERIES_COLORS.length]}
-          radius={[6, 6, 0, 0]}
+          radius={[4, 4, 0, 0]}
         />
       ))}
     </BarChart>

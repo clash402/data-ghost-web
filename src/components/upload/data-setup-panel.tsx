@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiChevronDown, FiChevronUp, FiDatabase, FiUploadCloud } from "react-icons/fi";
+import { ChevronDown, ChevronUp, Database, FileUp, UploadCloud } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -102,13 +102,17 @@ export function DataSetupPanel({
   }
 
   return (
-    <Card className="border-border/60 bg-slate-50/75 shadow-none">
+    <Card className="border-border bg-[hsl(var(--ghost-surface-muted)/0.65)]">
       <CardHeader className={cn("space-y-2", !isExpanded && "pb-3")}>
         <div className="flex items-start justify-between gap-3">
           <div className="space-y-2">
             <CardTitle className="flex items-center gap-2 text-lg">
-              <FiDatabase />
-              Data Setup
+              <Database
+                aria-hidden="true"
+                className="h-5 w-5 text-primary"
+                strokeWidth={1.75}
+              />
+              Workspace data
             </CardTitle>
             <CardDescription>
               Upload a dataset and optional context docs before analysis.
@@ -122,7 +126,11 @@ export function DataSetupPanel({
             onClick={onToggleExpanded}
             aria-label={toggleLabel}
           >
-            {isExpanded ? <FiChevronUp /> : <FiChevronDown />}
+            {isExpanded ? (
+              <ChevronUp className="h-4 w-4" />
+            ) : (
+              <ChevronDown className="h-4 w-4" />
+            )}
           </Button>
         </div>
       </CardHeader>
@@ -136,7 +144,7 @@ export function DataSetupPanel({
               </p>
             </div>
 
-            <div className="rounded-lg border border-border bg-background/80 p-4">
+            <div className="rounded-xl border border-border bg-card p-4">
               {isSummaryLoading ? (
                 <p className="text-sm text-muted-foreground">
                   Loading dataset summary...
@@ -219,13 +227,14 @@ export function DataSetupPanel({
               />
               <div className="flex items-center gap-3">
                 <Button
+                  aria-label="Upload Dataset"
                   onClick={() => {
                     void handleDatasetUpload();
                   }}
                   disabled={!datasetFile || isDatasetUploading}
                 >
-                  <FiUploadCloud className="mr-2" />
-                  {isDatasetUploading ? "Uploading..." : "Upload Dataset"}
+                  <UploadCloud aria-hidden="true" className="mr-2 h-4 w-4" />
+                  {isDatasetUploading ? "Uploading…" : "Upload dataset"}
                 </Button>
                 {datasetFile ? (
                   <p className="text-xs text-muted-foreground">{datasetFile.name}</p>
@@ -270,13 +279,14 @@ export function DataSetupPanel({
             />
             <div className="flex items-center gap-3">
               <Button
+                aria-label="Upload Context Docs"
                 onClick={() => {
                   void handleContextUpload();
                 }}
                 disabled={contextFiles.length === 0 || isContextUploading}
               >
-                <FiUploadCloud className="mr-2" />
-                {isContextUploading ? "Uploading..." : "Upload Context Docs"}
+                <FileUp aria-hidden="true" className="mr-2 h-4 w-4" />
+                {isContextUploading ? "Uploading…" : "Upload context"}
               </Button>
               {contextFiles.length > 0 ? (
                 <p className="text-xs text-muted-foreground">
@@ -303,7 +313,7 @@ export function DataSetupPanel({
               </Alert>
             ) : null}
 
-            <div className="space-y-2 rounded-lg border border-border bg-background/80 p-3">
+            <div className="space-y-2 rounded-xl border border-border bg-card p-3">
               <p className="text-sm font-semibold">Uploaded Documents</p>
               {docs.length === 0 ? (
                 <p className="text-xs text-muted-foreground">
