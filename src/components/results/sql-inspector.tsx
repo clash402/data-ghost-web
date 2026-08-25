@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FiCheck, FiCode, FiCopy } from "react-icons/fi";
+import { Check, Code2, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,7 +41,7 @@ export function SqlInspector({ statements }: SqlInspectorProps) {
       <CardHeader className="flex min-w-0 flex-row items-center justify-between space-y-0">
         <CardTitle className="min-w-0 text-lg">SQL Inspector</CardTitle>
         <Button variant="outline" size="sm" onClick={() => setIsOpen((value) => !value)}>
-          <FiCode className="mr-1.5" />
+          <Code2 aria-hidden="true" className="mr-1.5 h-4 w-4" />
           {isOpen ? "Hide" : "Show"}
         </Button>
       </CardHeader>
@@ -64,14 +64,14 @@ export function SqlInspector({ statements }: SqlInspectorProps) {
                   }}
                 >
                   {copiedLabel === statement.label ? (
-                    <FiCheck className="mr-1.5" />
+                    <Check aria-hidden="true" className="mr-1.5 h-4 w-4" />
                   ) : (
-                    <FiCopy className="mr-1.5" />
+                    <Copy aria-hidden="true" className="mr-1.5 h-4 w-4" />
                   )}
                   {copiedLabel === statement.label ? "Copied" : "Copy"}
                 </Button>
               </div>
-              <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-md bg-slate-900 p-3 text-xs text-slate-100">
+              <pre className="max-w-full overflow-x-auto whitespace-pre-wrap break-all rounded-lg bg-ghost-ink p-4 font-mono text-xs leading-5 text-white/90">
                 {statement.query}
               </pre>
             </div>

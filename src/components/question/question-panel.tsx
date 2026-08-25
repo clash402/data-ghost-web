@@ -1,7 +1,7 @@
 "use client";
 
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
-import { FiHelpCircle, FiMic, FiSend, FiSquare } from "react-icons/fi";
+import { CircleHelp, Mic, Send, Square, WandSparkles } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -205,27 +205,30 @@ export function QuestionPanel({
   }
 
   return (
-    <Card
-      className={cn(
-        "border-primary/45 bg-primary/5 shadow-md shadow-primary/10",
-        className
-      )}
-    >
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-2xl">
-          <FiHelpCircle />
-          Ask Data Ghost
+    <Card className={cn("border-border bg-card", className)}>
+      <CardHeader className="border-b border-border/80 pb-5">
+        <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+          <WandSparkles aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
+          New investigation
+        </div>
+        <CardTitle className="flex items-center gap-2 text-xl">
+          <CircleHelp
+            aria-hidden="true"
+            className="h-5 w-5 text-muted-foreground"
+            strokeWidth={1.75}
+          />
+          What do you need to understand?
         </CardTitle>
         <CardDescription>
           Ask a natural-language analytics question and get evidence-backed reasoning.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 pt-5">
         <div className="space-y-2">
           <Label htmlFor="question">Question</Label>
           <Textarea
             id="question"
-            placeholder="E.g. Why did revenue drop last week?"
+            placeholder="Why did revenue drop last week, and which segments contributed most?"
             value={question}
             onChange={(event) => setQuestion(event.target.value)}
             onKeyDown={handleQuestionKeyDown}
@@ -234,13 +237,14 @@ export function QuestionPanel({
 
         <div className="flex flex-wrap items-center gap-2">
           <Button
+            aria-label="Ask"
             onClick={() => {
               void onAsk();
             }}
             disabled={!canSubmitQuestion}
           >
-            <FiSend className="mr-2" />
-            {isAsking ? "Analyzing..." : "Ask"}
+            <Send aria-hidden="true" className="mr-2 h-4 w-4" />
+            {isAsking ? "Analyzing…" : "Analyze question"}
           </Button>
           <Button
             type="button"
@@ -249,8 +253,12 @@ export function QuestionPanel({
             disabled={isTranscribing || (!voiceInputSupported && !isRecording)}
             aria-label={isRecording ? "Stop voice input" : "Start voice input"}
           >
-            {isRecording ? <FiSquare className="mr-2" /> : <FiMic className="mr-2" />}
-            {isRecording ? "Stop" : isTranscribing ? "Transcribing..." : "Voice"}
+            {isRecording ? (
+              <Square aria-hidden="true" className="mr-2 h-4 w-4" />
+            ) : (
+              <Mic aria-hidden="true" className="mr-2 h-4 w-4" />
+            )}
+            {isRecording ? "Stop" : isTranscribing ? "Transcribing…" : "Use voice"}
           </Button>
           {isRecording ? (
             <div
@@ -267,6 +275,12 @@ export function QuestionPanel({
             </div>
           ) : null}
         </div>
+
+        {!canAsk ? (
+          <p className="text-xs text-muted-foreground">
+            Add a dataset in the workspace panel before running an investigation.
+          </p>
+        ) : null}
 
         {micError ? (
           <Alert variant="destructive">

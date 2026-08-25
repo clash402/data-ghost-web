@@ -4,14 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border px-4 py-3 text-sm [&>svg~*]:pl-7",
+  "relative w-full rounded-xl border px-4 py-3.5 text-sm [&>svg~*]:pl-7",
   {
     variants: {
       variant: {
         default: "bg-background text-foreground",
         destructive:
-          "border-destructive/40 text-destructive dark:border-destructive [&>svg]:text-destructive",
-        warning: "border-amber-300 bg-amber-50 text-amber-900",
+          "border-status-danger/25 bg-status-danger/5 text-status-danger [&>svg]:text-status-danger",
+        warning: "border-status-warning/25 bg-status-warning/5 text-status-warning",
       },
     },
     defaultVariants: {

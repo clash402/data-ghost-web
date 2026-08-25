@@ -1,4 +1,4 @@
-import { ImSpinner2 } from "react-icons/im";
+import { LoaderCircle } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,6 @@ type SpinnerProps = {
 
 export function Spinner({ className }: SpinnerProps) {
   return (
-    <ImSpinner2 className={cn("h-4 w-4 animate-spin", className)} aria-hidden="true" />
+    <LoaderCircle className={cn("h-4 w-4 animate-spin", className)} aria-hidden="true" />
   );
 }

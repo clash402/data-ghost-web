@@ -1,4 +1,4 @@
-import { FiAlertCircle, FiCheckCircle } from "react-icons/fi";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -48,9 +48,9 @@ export function ConfidenceBanner({ confidence }: ConfidenceBannerProps) {
   return (
     <Alert variant={variant}>
       {confidence.level === "high" || confidence.level === "medium" ? (
-        <FiCheckCircle className="absolute left-4 top-4" />
+        <CheckCircle2 className="absolute left-4 top-4 h-4 w-4" />
       ) : (
-        <FiAlertCircle className="absolute left-4 top-4" />
+        <AlertCircle className="absolute left-4 top-4 h-4 w-4" />
       )}
       <AlertTitle className="flex items-center gap-2 pl-4">
         {title}

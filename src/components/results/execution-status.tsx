@@ -34,14 +34,14 @@ export function ExecutionStatus({ isVisible }: ExecutionStatusProps) {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-lg">Analyzing your question</CardTitle>
+    <Card className="border-status-info/20 bg-status-info/5">
+      <CardHeader className="pb-4">
+        <CardTitle className="text-base">Analysis in progress</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="flex items-center gap-3">
           <Spinner className="h-5 w-5 text-primary" />
-          <p className="font-medium">{PHASES[phaseIndex]}</p>
+          <p className="text-sm font-medium">{PHASES[phaseIndex]}</p>
         </div>
       </CardContent>
     </Card>

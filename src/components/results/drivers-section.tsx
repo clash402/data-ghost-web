@@ -1,4 +1,4 @@
-import { FiTrendingDown, FiTrendingUp } from "react-icons/fi";
+import { TrendingDown, TrendingUp } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type AskResponse } from "@/lib/api/types";
@@ -115,10 +115,14 @@ export function DriversSection({ drivers }: DriversSectionProps) {
                   </p>
                   <p
                     className={`inline-flex items-center gap-1 text-sm font-semibold ${
-                      isPositive ? "text-emerald-700" : "text-rose-700"
+                      isPositive ? "text-status-success" : "text-status-danger"
                     }`}
                   >
-                    {isPositive ? <FiTrendingUp /> : <FiTrendingDown />}
+                    {isPositive ? (
+                      <TrendingUp className="h-4 w-4" />
+                    ) : (
+                      <TrendingDown className="h-4 w-4" />
+                    )}
                     {formatContribution(driver.contribution)}
                   </p>
                 </div>
